@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- ========== SEO ========== -->
+  <title>Gallery — The Hair Engineer | Home Service Barber in Anambra</title>
+  <meta name="description" content="Browse the portfolio of The Hair Engineer — Anambra's best home service barber. Fades, tapers, beard work and full grooming delivered to your door in Awka, Onitsha, Nnewi." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.thehairengineer.ng/gallery.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.thehairengineer.ng/gallery.html" />
+  <meta property="og:title" content="Gallery — The Hair Engineer | Home Service Barber Anambra" />
+  <meta property="og:description" content="See the quality of our work. Premium home barber services across Anambra State." />
+  <meta property="og:image" content="https://www.thehairengineer.ng/assets/og-image.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂</text></svg>" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Gallery page extras -->
+  <style>
+    .gallery-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 40px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    /* Gallery grid items hidden state */
+    .gallery-full-item {
+      transition: opacity 0.35s, transform 0.35s;
+    }
+    .gallery-full-item.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+    }
+    
+    /* Back link */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.25s;
+      margin-bottom: 32px;
+    }
+    .back-link:hover { color: var(--accent); }
+    .back-link::before { content: '←'; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="The Hair Engineer — Home">
+          The Hair <span>Engineer</span>
+        </a>
+
+        <ul class="nav-links" role="list">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#why">Why Us</a></li>
+          <li><a href="gallery.html" style="color: var(--accent);">Gallery</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <button class="theme-toggle" aria-label="Toggle colour theme">
+            <span class="icon-sun">☀️</span>
+            <span class="icon-moon">🌙</span>
+          </button>
+          <a href="index.html#booking" class="btn btn-primary d-none d-lg-inline-flex">Book Now</a>
+          <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+    <a href="index.html#about">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#why">Why Us</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="index.html#booking" class="btn btn-primary mobile-cta">Book Now</a>
+  </div>
+
+  <!-- ==================== GALLERY HERO ==================== -->
+  <section class="gallery-page-hero">
+    <div class="container">
+      <a href="index.html" class="back-link">Back to Homepage</a>
+      <p class="t-label text-center">Our Portfolio</p>
+      <div class="divider centered"></div>
+      <h1>
+        The Work<br />
+        <em style="font-style:italic; color:var(--accent);">Speaks for Itself</em>
+      </h1>
+      <p>
+        Every cut is a demonstration of precision, skill, and care.
+        Browse our gallery of haircuts, beard work, and full grooming sessions
+        delivered to homes across Anambra State.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== FILTER BAR ==================== -->
+  <div class="container" style="padding-bottom: 0;">
+    <div class="gallery-filter-bar" role="group" aria-label="Filter gallery by category">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="haircut">Haircuts</button>
+      <button class="filter-btn" data-filter="beard">Beard Grooming</button>
+      <button class="filter-btn" data-filter="full">Full Groom</button>
+    </div>
+  </div>
+
+  <!-- ==================== FULL GALLERY GRID ==================== -->
+  <section class="section-pad" style="padding-top: 0;">
+    <div class="container">
+      <div class="gallery-full-grid" id="galleryGrid">
+
+        <!-- 1 — wide feature -->
+        <div class="gallery-full-item reveal" data-category="haircut"
+             data-src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=1200&q=85"
+             data-alt="Premium skin fade haircut — The Hair Engineer home service barber Anambra">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=900&q=80"
+               alt="Premium skin fade haircut delivered at home by The Hair Engineer in Awka, Anambra State"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="gallery-full-item reveal reveal-delay-1" data-category="beard"
+             data-src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=85"
+             data-alt="Beard shaping and line-up — mobile barber Anambra">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80"
+               alt="Precise beard shaping and line-up by The Hair Engineer — home barber in Onitsha, Anambra"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="gallery-full-item reveal reveal-delay-2" data-category="haircut"
+             data-src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=85"
+             data-alt="Classic taper cut by The Hair Engineer">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80"
+               alt="Classic taper haircut by The Hair Engineer — mobile barber serving Nnewi, Anambra"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="gallery-full-item reveal" data-category="full"
+             data-src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=85"
+             data-alt="Full grooming session — The Hair Engineer Anambra">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80"
+               alt="Full premium grooming session including haircut and beard work — The Hair Engineer at home in Anambra"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 5 — wide feature -->
+        <div class="gallery-full-item reveal reveal-delay-1" data-category="beard"
+             data-src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1200&q=85"
+             data-alt="Beard conditioning and grooming — premium home barber Anambra">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=900&q=80"
+               alt="Full beard conditioning and grooming treatment at home — The Hair Engineer, Anambra State"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="gallery-full-item reveal reveal-delay-2" data-category="haircut"
+             data-src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=85"
+             data-alt="Low fade haircut by The Hair Engineer mobile barber">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80"
+               alt="Low fade haircut delivered at home — The Hair Engineer mobile barber Awka, Anambra"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="gallery-full-item reveal" data-category="full"
+             data-src="https://images.unsplash.com/photo-1517832606299-7ae9b720a9b4?w=900&q=85"
+             data-alt="Premium grooming kit setup at client home — The Hair Engineer Anambra">
+          <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a9b4?w=600&q=80"
+               alt="Professional barber setup at client's home — The Hair Engineer, premium home service barber in Anambra"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="gallery-full-item reveal reveal-delay-1" data-category="haircut"
+             data-src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=900&q=85"
+             data-alt="High fade and line up by The Hair Engineer">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80"
+               alt="High fade with crisp line-up by The Hair Engineer — home barber serving Onitsha and all of Anambra"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 9 — wide feature -->
+        <div class="gallery-full-item reveal reveal-delay-2" data-category="beard"
+             data-src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1200&q=85"
+             data-alt="Detailed beard sculpting — premium home barber Anambra">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=80"
+               alt="Detailed beard sculpting and hot towel shave — The Hair Engineer premium mobile barber, Anambra State"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="gallery-full-item reveal" data-category="full"
+             data-src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=85"
+             data-alt="Complete grooming session result — The Hair Engineer Anambra">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80"
+               alt="Complete before-and-after grooming session — The Hair Engineer delivers excellence at your home in Anambra"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="gallery-full-item reveal reveal-delay-1" data-category="haircut"
+             data-src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=85"
+             data-alt="Textured crop haircut by The Hair Engineer Anambra">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80"
+               alt="Textured crop haircut with fade — home barber The Hair Engineer serving Nnewi, Anambra"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="gallery-full-item reveal reveal-delay-2" data-category="beard"
+             data-src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=900&q=85"
+             data-alt="Beard detail and edge-up — The Hair Engineer mobile barber">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80"
+               alt="Beard detail work and sharp edge-up by The Hair Engineer — home service barber in Anambra State"
+               loading="lazy" />
+          <div class="g-overlay">
+            <div class="g-overlay-icon">🔍</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALLERY CTA ==================== -->
+  <section style="background: var(--accent); padding: 80px 0; text-align: center;">
+    <div class="container">
+      <p style="font-family: var(--font-ui); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bg); opacity: 0.6; margin-bottom: 16px;">
+        Ready to Book?
+      </p>
+      <h2 style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 300; color: var(--bg); margin-bottom: 32px; line-height: 1.2;">
+        Your best look is one<br />booking away
+      </h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;">
+        <a href="https://wa.me/2348000000000?text=Hello%2C%20I%20want%20to%20book%20The%20Hair%20Engineer."
+           class="btn"
+           style="background: var(--bg); color: var(--accent);"
+           target="_blank" rel="noopener">
+          📲 Book via WhatsApp
+        </a>
+        <a href="index.html#booking"
+           class="btn"
+           style="background: transparent; color: var(--bg); border: 1px solid rgba(18,18,18,0.3);">
+          Fill Booking Form
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-logo">The Hair <span>Engineer</span></div>
+          <p>Anambra State's premier home service barber. We come to you.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="index.html#booking">Book Now</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 The Hair Engineer. All rights reserved. | Anambra State, Nigeria</p>
+        <a href="index.html">← Back to Homepage</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">✕</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Gallery filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-full-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function () {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        galleryItems.forEach(item => {
+          const cat = item.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
