@@ -5,6 +5,32 @@
 (function () {
   'use strict';
 
+  /* ==================== SLIDING NAV PILL ==================== */
+  const navLinks = document.getElementById('navLinks');
+  const navPill  = document.getElementById('navPill');
+
+  if (navLinks && navPill) {
+    const links = navLinks.querySelectorAll('a');
+
+    function movePillTo(el) {
+      const navRect  = navLinks.getBoundingClientRect();
+      const elRect   = el.getBoundingClientRect();
+      navPill.style.left  = (elRect.left - navRect.left - 5) + 'px';
+      navPill.style.width = (elRect.width + 10) + 'px';
+    }
+
+    links.forEach(link => {
+      link.addEventListener('mouseenter', function () {
+        movePillTo(link);
+        navPill.style.opacity = '1';
+      });
+    });
+
+    navLinks.addEventListener('mouseleave', function () {
+      navPill.style.opacity = '0';
+    });
+  }
+
   /* ==================== NAVBAR SCROLL ==================== */
   const navbar = document.getElementById('navbar');
   if (navbar) {
