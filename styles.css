@@ -289,6 +289,12 @@ body.light-theme .icon-moon { display: none; }
   gap: 5px;
   cursor: pointer;
   padding: 4px;
+  background: none;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
 }
 @media (min-width: 992px) { .nav-hamburger { display: none; } }
 .nav-hamburger span {
@@ -452,6 +458,10 @@ body.light-theme .icon-moon { display: none; }
 }
 @media (min-width: 768px) {
   .hero-badge { bottom: 120px; right: 60px; }
+}
+
+@media (max-width: 680px){
+  .hero-badge{ display: none}
 }
 .hero-badge-inner {
   width: 120px; height: 120px;
